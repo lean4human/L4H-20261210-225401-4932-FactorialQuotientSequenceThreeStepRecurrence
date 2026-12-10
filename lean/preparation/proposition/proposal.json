@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a\\colon\\mathbb{N}\\to\\mathbb{Q}$ be defined by $a(0)=a(1)=1$ and the following quotient recurrence.",
+      "id": "sequence-and-initial-values",
+      "lean_fragment": "  ∀ a : ℕ → ℚ,\n    a 0 = 1 →\n    a 1 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\frac{(2n)!}{a(n-1)a(n-2)}\\qquad(n\\ge 2).$$\n\nThe factorial is taken in the natural numbers and the quotient is formed in the rationals.",
+      "id": "factorial-quotient-definition",
+      "lean_fragment": "    (∀ n : ℕ,\n      a (n + 2) = (Nat.factorial (2 * (n + 2)) : ℚ) / (a (n + 1) * a n)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the sequence defined below satisfies Mathar’s conjectured recurrence.\n\n$$a(n)-2n(2n-1)a(n-3)=0\\qquad(n\\ge 3).$$\n\nThis polynomial-coefficient recurrence implies that the ordinary generating series is D-finite, as stated in the OEIS entry.",
+      "id": "mathar-recurrence",
+      "lean_fragment": "    ∀ n : ℕ, 3 ≤ n →\n      a n = 2 * (n : ℚ) * (2 * (n : ℚ) - 1) * a (n - 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-afa0c687f45e5b70fea694fa3eb3198db291b7f6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the conjecture for every natural index starting at three for the rational sequence determined by the initial values and the factorial quotient.",
+      "credit": "Clark Kimberling supplied the sequence definition on 15 July 2024. R. J. Mathar proposed the recurrence on 16 July 2024. Trureturing proved the recurrence in Blueprint Theorem 1.4.",
+      "motivation": "The quotient definition uses the two preceding terms. Mathar’s recurrence gives a way to compute each of the three classes of indices separately and establishes D-finiteness of the ordinary generating series.",
+      "statement": "Prove that the sequence defined below satisfies Mathar’s conjectured recurrence.\n\n$$a(n)-2n(2n-1)a(n-3)=0\\qquad(n\\ge 3).$$\n\nThis polynomial-coefficient recurrence implies that the ordinary generating series is D-finite, as stated in the OEIS entry.",
+      "title": "Mathar’s three-step recurrence conjecture for OEIS A372991"
+    },
+    "zh": {
+      "contribution": "Lean 目标把猜想表述为对每个至少为三的自然数下标成立的递推等式。数列由两个初值和有理数域中的阶乘商确定。",
+      "credit": "Clark Kimberling 于 2024 年 7 月 15 日给出数列定义。R. J. Mathar 于 2024 年 7 月 16 日提出三步递推猜想。Trureturing 在 Blueprint 定理 1.4 中证明该递推式。",
+      "motivation": "商式定义依赖前两项。Mathar 的递推关系可以按下标除以三所得的余数分别计算各项，并推出普通生成级数具有 D-有限性。",
+      "statement": "证明按下述条件定义的数列满足 Mathar 猜想的递推式。\n\n$$a(n)-2n(2n-1)a(n-3)=0\\qquad(n\\ge 3).$$\n\n这个多项式系数递推式推出该数列的普通生成级数具有 OEIS 条目所说的 D-有限性。",
+      "title": "Mathar 对 OEIS A372991 的三步递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-225401-4932-FactorialQuotientSequenceThreeStepRecurrence",
+  "review_scope": {
+    "boundary_cases": "The initial terms cover indices zero and one, the quotient rule starts at index two and gives twenty-four, and the conclusion starts at index three and refers back to index zero.",
+    "correspondence": {
+      "conclusion": "The value at the current index equals twice that index times one less than twice that index times the value three indices earlier. This is the zero-difference equation in OEIS rearranged over the rationals.",
+      "correspondence": "Indexing the quotient hypothesis at a natural index plus two enumerates exactly the indices starting at two. The first index of the claimed recurrence is three, so the natural subtraction reaches the term three positions earlier.",
+      "definitions": "A natural-indexed rational sequence has its first two terms equal to one. At each later index the numerator is the factorial of twice that index and the denominator is the product of its two immediate predecessors.",
+      "hypotheses": "The universal sequence binder is restricted by the two initial equations and the quotient equation at every index from two onward. The asserted equation is evaluated at each natural index at least three.",
+      "reviewer": "site-review-49Z0p5R0Zq3WVDblaTwhhqcYBOSfk3wFZpK7CN7vcw0",
+      "scope": "The recurrence is the full assertion of the frozen target. The ordinary generating series is D-finite by the polynomial-coefficient recurrence criterion, as the manuscript explains. The original entry poses the recurrence and D-finiteness together.",
+      "source_statement": "The FORMULA entry in OEIS A372991 gives Mathar’s conjectured three-step polynomial recurrence. The NAME and AUTHOR sections locate Kimberling’s sequence definition."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses natural factorial and rational field operations. Blueprint Theorem 1.4 proves the recurrence for its canonical sequence, and the proposed citation transfers it to any sequence satisfying the frozen hypotheses by uniqueness.",
+    "domains": "Lean computes factorials on natural numbers and coerces their values to rationals for division. The coefficient arithmetic is rational and the sequence indexing is natural.",
+    "nonvacuity": "The fixed upstream definition provides a rational sequence satisfying all three hypotheses. Two-step induction gives uniqueness since each later term is determined by the previous two, and upstream positivity ensures every defining denominator is nonzero.",
+    "preparer": "site-publication-afa0c687f45e5b70fea694fa3eb3198db291b7f6",
+    "reviewer": "site-review-49Z0p5R0Zq3WVDblaTwhhqcYBOSfk3wFZpK7CN7vcw0",
+    "source_sha256": "65e15bcaf42ad8e30da42cc1809c9e5b35f4d29701a0b4a70c7262408fbf97c6",
+    "target_digest": "325bb830ac9f1a71fc415296545add548d1fc8f11ae457ddf02c2b66f64955d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A372991, FORMULA, R. J. Mathar’s entry dated 16 July 2024. The sequence is defined in NAME.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling defined the sequence on 15 July 2024. R. J. Mathar proposed the recurrence on 16 July 2024. Trureturing proves the recurrence in Theorem 1.4 of its Blueprint.",
+    "revision": "afa0c687f45e5b70fea694fa3eb3198db291b7f6",
+    "sha256": "65e15bcaf42ad8e30da42cc1809c9e5b35f4d29701a0b4a70c7262408fbf97c6"
+  },
+  "source_digest": "65e15bcaf42ad8e30da42cc1809c9e5b35f4d29701a0b4a70c7262408fbf97c6",
+  "sources": {
+    "README.md": {
+      "sha256": "65e15bcaf42ad8e30da42cc1809c9e5b35f4d29701a0b4a70c7262408fbf97c6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℚ,\n    a 0 = 1 →\n    a 1 = 1 →\n    (∀ n : ℕ,\n      a (n + 2) = (Nat.factorial (2 * (n + 2)) : ℚ) / (a (n + 1) * a n)) →\n    ∀ n : ℕ, 3 ≤ n →\n      a n = 2 * (n : ℚ) * (2 * (n : ℚ) - 1) * a (n - 3)\n",
+    "state": "preparing",
+    "target_digest": "325bb830ac9f1a71fc415296545add548d1fc8f11ae457ddf02c2b66f64955d5"
+  },
+  "target_id": "proposition"
+}

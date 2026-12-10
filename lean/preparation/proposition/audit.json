@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero and index one are specified directly. The quotient takes over at index two, while the asserted three-step equality begins at index three.",
+      "clause": "sequence-and-initial-values",
+      "conclusion": "These equations select the initial terms of the sequence used on both sides of the recurrence that the target asks to prove.",
+      "definitions": "The natural numbers are the index set and the rationals are the value field. The first two sequence values are both the rational number one.",
+      "dependencies": "The fragment uses Mathlib’s natural and rational types and their numerals. The quotient hypothesis supplies every value after the two base cases.",
+      "hypotheses": "The implications for the zeroth and first terms impose the two equalities in the manuscript, before the separate quotient hypothesis.",
+      "nonvacuity": "The canonical rational sequence in the fixed upstream module has base equations giving those two values, so the initial conditions are realized.",
+      "quantifiers": "The domain declaration in the manuscript denotes a sequence on all natural indices. Lean quantifies over every such rational sequence satisfying the defining equations.",
+      "scope_and_credit": "Clark Kimberling supplied the two initial values and the quotient definition in the NAME of OEIS A372991, with his date recorded in AUTHOR.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At shift zero the rule defines the term at index two using both prescribed unit values and the factorial of four. The previous indices always lie in the natural domain.",
+      "clause": "factorial-quotient-definition",
+      "conclusion": "The quotient yields each newly indexed sequence value. It supplies the values to which the conclusion applies when comparing terms three indices apart.",
+      "definitions": "The numerator is the natural factorial of twice the shifted index, cast to the rationals. The denominator multiplies the two preceding rational terms.",
+      "dependencies": "The formula uses the two earlier terms and natural factorial, with multiplication and division in the rationals after coercion of the factorial.",
+      "hypotheses": "At every shifted index, the equality with the quotient is assumed for the sequence quantified by the target, together with both initial equalities.",
+      "nonvacuity": "The fixed upstream recursive sequence realizes these equations. Upstream positivity gives nonzero products of the two predecessors, so rational division agrees with the displayed factorial quotient.",
+      "quantifiers": "The quotient hypothesis uses an arbitrary natural index plus two. That shifted index runs over every natural index at least two.",
+      "scope_and_credit": "The quotient is Kimberling’s NAME definition from 15 July 2024. Blueprint Definition 1.1 makes the rational interpretation and shifted indexing explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index three the earlier term is the zeroth term. The bound prevents truncated natural subtraction from affecting the intended lag.",
+      "clause": "mathar-recurrence",
+      "conclusion": "Moving the product term to the other side of the rational zero-difference equation yields the Lean equality with the current term on the left.",
+      "definitions": "The coefficient is formed in the rationals from twice the current index and one less than twice that index. The lagged term uses natural index subtraction.",
+      "dependencies": "The equality uses rational arithmetic and the previously specified sequence. The fixed upstream theorem proves it for the canonical sequence, which the quotient and two initial values determine uniquely.",
+      "hypotheses": "The conclusion uses the given initial values and the quotient rule on every later term. Its index condition is exactly the manuscript’s lower bound of three.",
+      "nonvacuity": "The natural index three satisfies the bound, and the upstream canonical sequence satisfies the sequence hypotheses, giving an actual instance of the recurrence.",
+      "quantifiers": "The final natural index is universally quantified with lower bound three, which is the first index at which the term three positions earlier exists.",
+      "scope_and_credit": "R. J. Mathar proposed the recurrence in FORMULA on 16 July 2024. Trureturing Blueprint Theorem 1.4 proves that recurrence. D-finiteness is the stated generating-series consequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0fc28add2ee9db05324f70835f389bb42de5ec519f4b0b37d6ca3c5b01ef7580",
+  "repository": "lean4human/L4H-20261210-225401-4932-FactorialQuotientSequenceThreeStepRecurrence",
+  "reviewer_operation": "site-review-49Z0p5R0Zq3WVDblaTwhhqcYBOSfk3wFZpK7CN7vcw0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the entire OEIS conjecture by R. J. Mathar and Kimberling’s defining initial values and factorial quotient. The three paired clauses account for the sequence domain and both initial equations, the quotient at every index from two, and the equivalent recurrence equality at every index from three. The manuscript identifies D-finiteness of the ordinary generating series as a consequence of this polynomial-coefficient recurrence. The OEIS FORMULA makes a single conjecture with that recurrence, and Blueprint Theorem 1.4 proves its complete recurrence at the same indices.",
+  "source_digest": "65e15bcaf42ad8e30da42cc1809c9e5b35f4d29701a0b4a70c7262408fbf97c6",
+  "target_id": "proposition"
+}
