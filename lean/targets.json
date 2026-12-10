@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-225401-4932-FactorialQuotientSequenceThreeStepRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that the sequence defined below satisfies Mathar’s conjectured recurrence.\n\n$$a(n)-2n(2n-1)a(n-3)=0\\qquad(n\\ge 3).$$\n\nThis polynomial-coefficient recurrence implies that the ordinary generating series is D-finite, as stated in the OEIS entry.",
+          "title": "Mathar’s three-step recurrence conjecture for OEIS A372991",
+          "value": "The recurrence gives a direct way to compute terms within each residue class modulo three and proves D-finiteness of the ordinary generating series."
+        },
+        "zh": {
+          "statement": "证明按下述条件定义的数列满足 Mathar 猜想的递推式。\n\n$$a(n)-2n(2n-1)a(n-3)=0\\qquad(n\\ge 3).$$\n\n这个多项式系数递推式推出该数列的普通生成级数具有 OEIS 条目所说的 D-有限性。",
+          "title": "Mathar 对 OEIS A372991 的三步递推猜想",
+          "value": "该递推式给出按模三剩余类计算数列项的直接方法，并证明普通生成级数具有 D-有限性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A372991, FORMULA, R. J. Mathar’s entry dated 16 July 2024. The sequence is defined in NAME.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling defined the sequence on 15 July 2024. R. J. Mathar proposed the recurrence on 16 July 2024. Trureturing proves the recurrence in Theorem 1.4 of its Blueprint.",
+        "revision": "afa0c687f45e5b70fea694fa3eb3198db291b7f6",
+        "sha256": "65e15bcaf42ad8e30da42cc1809c9e5b35f4d29701a0b4a70c7262408fbf97c6"
+      },
+      "state": "preparing",
+      "target_digest": "325bb830ac9f1a71fc415296545add548d1fc8f11ae457ddf02c2b66f64955d5"
+    }
+  }
 }
