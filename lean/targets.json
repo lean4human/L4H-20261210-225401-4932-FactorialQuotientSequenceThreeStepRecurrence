@@ -24,6 +24,30 @@
           "value": "该递推式给出按模三剩余类计算数列项的直接方法，并证明普通生成级数具有 D-有限性。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial terms cover indices zero and one, the quotient rule starts at index two and gives twenty-four, and the conclusion starts at index three and refers back to index zero.",
+        "correspondence": {
+          "conclusion": "The value at the current index equals twice that index times one less than twice that index times the value three indices earlier. This is the zero-difference equation in OEIS rearranged over the rationals.",
+          "correspondence": "Indexing the quotient hypothesis at a natural index plus two enumerates exactly the indices starting at two. The first index of the claimed recurrence is three, so the natural subtraction reaches the term three positions earlier.",
+          "definitions": "A natural-indexed rational sequence has its first two terms equal to one. At each later index the numerator is the factorial of twice that index and the denominator is the product of its two immediate predecessors.",
+          "hypotheses": "The universal sequence binder is restricted by the two initial equations and the quotient equation at every index from two onward. The asserted equation is evaluated at each natural index at least three.",
+          "reviewer": "site-review-49Z0p5R0Zq3WVDblaTwhhqcYBOSfk3wFZpK7CN7vcw0",
+          "scope": "The recurrence is the full assertion of the frozen target. The ordinary generating series is D-finite by the polynomial-coefficient recurrence criterion, as the manuscript explains. The original entry poses the recurrence and D-finiteness together.",
+          "source_statement": "The FORMULA entry in OEIS A372991 gives Mathar’s conjectured three-step polynomial recurrence. The NAME and AUTHOR sections locate Kimberling’s sequence definition."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses natural factorial and rational field operations. Blueprint Theorem 1.4 proves the recurrence for its canonical sequence, and the proposed citation transfers it to any sequence satisfying the frozen hypotheses by uniqueness.",
+        "domains": "Lean computes factorials on natural numbers and coerces their values to rationals for division. The coefficient arithmetic is rational and the sequence indexing is natural.",
+        "evidence": {
+          "audit_sha256": "3cf5bddf4dda2dee1227988cb44c3e18821a88b7d3cbf9c7f7e1eb8b75a4700a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0fc28add2ee9db05324f70835f389bb42de5ec519f4b0b37d6ca3c5b01ef7580"
+        },
+        "nonvacuity": "The fixed upstream definition provides a rational sequence satisfying all three hypotheses. Two-step induction gives uniqueness since each later term is determined by the previous two, and upstream positivity ensures every defining denominator is nonzero.",
+        "preparer": "site-publication-afa0c687f45e5b70fea694fa3eb3198db291b7f6",
+        "reviewer": "site-review-49Z0p5R0Zq3WVDblaTwhhqcYBOSfk3wFZpK7CN7vcw0",
+        "source_sha256": "65e15bcaf42ad8e30da42cc1809c9e5b35f4d29701a0b4a70c7262408fbf97c6",
+        "target_digest": "325bb830ac9f1a71fc415296545add548d1fc8f11ae457ddf02c2b66f64955d5"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "afa0c687f45e5b70fea694fa3eb3198db291b7f6",
         "sha256": "65e15bcaf42ad8e30da42cc1809c9e5b35f4d29701a0b4a70c7262408fbf97c6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "325bb830ac9f1a71fc415296545add548d1fc8f11ae457ddf02c2b66f64955d5"
     }
   }
